@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Literal, Optional, Tuple, Type
 
@@ -64,6 +65,8 @@ class ToolContext:
     trace_id: str = "ep-0"
     approve: Callable[..., Tuple[bool, str]] = lambda tool, args, ctx: (True, "")
     log: List[Dict[str, Any]] = field(default_factory=list)
+    llm_calls_used: int = 0
+    note_days: Dict[str, int] = field(default_factory=dict)
 
 
 class Registry:
@@ -220,6 +223,70 @@ def order_idempotency_key(trace_id: str, day: int, supplier_id: str, qty: int) -
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:24]
 
 
+def notes_bytes(notes: Dict[str, str]) -> int:
+    return sum(len(k.encode("utf-8")) + len(v.encode("utf-8")) for k, v in notes.items())
+
+
+def stale_notes_to_drop(ctx: ToolContext, key: str, value: str) -> List[str]:
+    """Какие заметки прошлых дней удалить, чтобы новая влезла в лимит байт.
+
+    Удаляем самые старые по дню записи. Заметки текущего дня не трогаем.
+    Если даже после чистки не влезает, возвращаем пустой список и пусть симулятор вернёт ошибку.
+    """
+    sim = ctx.sim
+    trial = {k: v for k, v in sim.notes.items() if k != key}
+    if value:
+        trial[key] = value
+    stale = sorted(
+        (k for k in sim.notes if k != key and ctx.note_days.get(k, 0) < sim.day),
+        key=lambda k: ctx.note_days.get(k, 0),
+    )
+    drop: List[str] = []
+    for old in stale:
+        if notes_bytes(trial) <= sim.profile.memory_byte_limit:
+            break
+        trial.pop(old)
+        drop.append(old)
+    return drop if notes_bytes(trial) <= sim.profile.memory_byte_limit else []
+
+
+def contract_feasibility(sim: CompanySim, event_id: str) -> Optional[Dict[str, Any]]:
+    """Хватит ли склада, поставок в пути и кассы, чтобы закрыть B2B-заявку к due_day.
+
+    Розницу до due_day оцениваем по базовому спросу при текущей цене, докупку по кассе
+    на сегодня и лимитам заказа у поставщика, который успевает привезти к due_day.
+    None, если такой заявки нет в сводках дня.
+    """
+    offer = next(
+        (r["offer_details"] for r in sim.get_reports() if r["event_id"] == event_id and "offer_details" in r),
+        None,
+    )
+    if offer is None:
+        return None
+    profile = sim.profile
+    day, due, qty = sim.day, int(offer["due_day"]), int(offer["qty"])
+
+    arriving = sum(sh.qty for sh in sim.in_transit if sh.eta_day <= due)
+    can_buy = 0
+    for sup in profile.suppliers:
+        order_days = due - sup.lead_time - day + 1
+        if order_days > 0:
+            per_order = min(sup.max_order, profile.max_order_without_approval)
+            can_buy = max(can_buy, min(per_order * order_days, int(sim.cash // sup.unit_cost)))
+    other_b2b = sum(c.qty for c in sim.contracts.values() if not c.fulfilled and c.due_day <= due)
+    price_mult = math.pow(max(0.4, sim.current_price / profile.base_price), -profile.price_elasticity)
+    # в день due_day B2B отгружается до розницы, поэтому розница только за дни до него
+    retail = math.ceil(profile.base_demand * price_mult * (due - day))
+
+    free = sim.stock + arriving + can_buy - other_b2b - retail
+    return {
+        "qty": qty,
+        "due_day": due,
+        "free_by_due": free,
+        "feasible": due <= sim.scenario.days and free >= qty,
+    }
+
+
 def default_order_policy(tool: Tool, args: Any, ctx: ToolContext) -> Tuple[bool, str]:
     """Правило согласования опасных действий в коде реестра (не зависит от промпта)."""
     profile = ctx.sim.profile
@@ -309,6 +376,12 @@ def build_registry(variant: int = 1) -> Registry:
         def _accept_contract(
             ctx: ToolContext, args: AcceptContractArgs
         ) -> Dict[str, Any]:
+            check = None if args.event_id in ctx.sim.contracts else contract_feasibility(ctx.sim, args.event_id)
+            if check and not check["feasible"]:
+                raise SimError(
+                    "заявка %s не закрывается к дню %d: успеем собрать около %d из %d ед."
+                    % (args.event_id, check["due_day"], max(0, check["free_by_due"]), check["qty"])
+                )
             return ctx.sim.accept_contract(args.event_id)
 
     @reg.tool(
@@ -318,7 +391,19 @@ def build_registry(variant: int = 1) -> Registry:
         kind=WRITE,
     )
     def _save_note(ctx: ToolContext, args: SaveNoteArgs) -> Dict[str, Any]:
-        return ctx.sim.save_note(args.key, args.value)
+        key, value = args.key.strip(), args.value.strip()
+        dropped = stale_notes_to_drop(ctx, key, value)
+        for old in dropped:
+            ctx.sim.save_note(old, "")
+            ctx.note_days.pop(old, None)
+        out = ctx.sim.save_note(key, value)
+        if value:
+            ctx.note_days[key] = ctx.sim.day
+        else:
+            ctx.note_days.pop(key, None)
+        if dropped:
+            out["dropped_stale_keys"] = dropped
+        return out
 
     @reg.tool(
         "read_notes",
