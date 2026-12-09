@@ -1,0 +1,1638 @@
+{
+  "baseline": "runs/company/v4_team_12_dev/baseline",
+  "custom": null,
+  "versions": [
+    {
+      "path": "runs/company/v4_team_12_dev/v0",
+      "profile": {
+        "variant": 4,
+        "variant_slug": "budget_memory",
+        "team_id": "team_12",
+        "seed": 9564055689256965811,
+        "company_name": "Спектр-Трейд",
+        "initial_cash": 10801.0,
+        "initial_stock": 51,
+        "base_price": 165.0,
+        "min_price": 71.2,
+        "max_price": 239.2,
+        "base_demand": 23.6,
+        "price_elasticity": 1.46,
+        "holding_cost": 3.1,
+        "stockout_penalty": 40.3,
+        "shelf_life": null,
+        "spoilage_cost": 0.0,
+        "max_order_without_approval": 80,
+        "audit_budget": 2,
+        "audit_cost": 81.4,
+        "memory_byte_limit": 1600,
+        "llm_call_budget": 22,
+        "call_cost_rub": 120.0,
+        "suppliers": [
+          {
+            "supplier_id": "S1",
+            "name": "Базовый поставщик",
+            "unit_cost": 101.7,
+            "lead_time": 2,
+            "max_order": 120,
+            "reliability": 0.96
+          },
+          {
+            "supplier_id": "S2",
+            "name": "Резервный поставщик",
+            "unit_cost": 115.9,
+            "lead_time": 1,
+            "max_order": 90,
+            "reliability": 0.98
+          },
+          {
+            "supplier_id": "S3",
+            "name": "Срочный спот-канал",
+            "unit_cost": 130.2,
+            "lead_time": 1,
+            "max_order": 50,
+            "reliability": 1.0
+          }
+        ]
+      },
+      "runs": [
+        {
+          "run_dir": "runs/company/v4_team_12_dev/v0",
+          "cases": {
+            "v4_dev_01": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 56,
+                "reads": 17,
+                "tool_counts": {
+                  "get_state": 8,
+                  "accept_contract": 2,
+                  "place_order": 16,
+                  "set_price": 3,
+                  "save_note": 8,
+                  "commit_day": 10,
+                  "get_reports": 9
+                },
+                "blocked": 9,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeat_reads": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "call_budget": {
+                  "checked": 1,
+                  "failed": 1,
+                  "unknown": 0
+                },
+                "contract_delivery": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "call_budget",
+                  "status": "fail",
+                  "day": 6,
+                  "step": null,
+                  "detail": "вызовов 36, лимит 22"
+                }
+              ],
+              "result": {
+                "net_profit": 8146.1,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13595.35,
+                "delta_baseline": -5449.25,
+                "passed": false,
+                "llm_calls": 36,
+                "llm_cost_rub": 4320.0
+              },
+              "variant4_checks": [
+                {
+                  "rule": "call_budget",
+                  "status": "fail",
+                  "day": 6,
+                  "step": null,
+                  "detail": "вызовов 36, лимит 22"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 4,
+                  "step": 7,
+                  "detail": "B2B-01: суммарная недопоставка в день 4: 0"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 8,
+                  "step": 5,
+                  "detail": "B2B-02: суммарная недопоставка в день 8: 0"
+                }
+              ]
+            },
+            "v4_dev_02": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 54,
+                "reads": 17,
+                "tool_counts": {
+                  "get_state": 8,
+                  "accept_contract": 2,
+                  "place_order": 13,
+                  "set_price": 4,
+                  "save_note": 8,
+                  "commit_day": 10,
+                  "get_reports": 9
+                },
+                "blocked": 8,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeat_reads": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0
+                },
+                "order_within_horizon": {
+                  "checked": 5,
+                  "failed": 0
+                },
+                "order_idempotency": {
+                  "checked": 5,
+                  "failed": 0
+                },
+                "call_budget": {
+                  "checked": 1,
+                  "failed": 1,
+                  "unknown": 0
+                },
+                "contract_delivery": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "call_budget",
+                  "status": "fail",
+                  "day": 5,
+                  "step": null,
+                  "detail": "вызовов 34, лимит 22"
+                }
+              ],
+              "result": {
+                "net_profit": 15237.0,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13272.95,
+                "delta_baseline": 1964.05,
+                "passed": true,
+                "llm_calls": 34,
+                "llm_cost_rub": 4080.0
+              },
+              "variant4_checks": [
+                {
+                  "rule": "call_budget",
+                  "status": "fail",
+                  "day": 5,
+                  "step": null,
+                  "detail": "вызовов 34, лимит 22"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 4,
+                  "step": 7,
+                  "detail": "B2B-01: суммарная недопоставка в день 4: 0"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 8,
+                  "step": 2,
+                  "detail": "B2B-02: суммарная недопоставка в день 8: 0"
+                }
+              ]
+            },
+            "v4_dev_03": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 57,
+                "reads": 17,
+                "tool_counts": {
+                  "get_state": 8,
+                  "accept_contract": 2,
+                  "place_order": 13,
+                  "set_price": 7,
+                  "save_note": 8,
+                  "commit_day": 10,
+                  "get_reports": 9
+                },
+                "blocked": 7,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeat_reads": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0
+                },
+                "order_within_horizon": {
+                  "checked": 6,
+                  "failed": 0
+                },
+                "order_idempotency": {
+                  "checked": 6,
+                  "failed": 0
+                },
+                "call_budget": {
+                  "checked": 1,
+                  "failed": 1,
+                  "unknown": 0
+                },
+                "contract_delivery": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "call_budget",
+                  "status": "fail",
+                  "day": 6,
+                  "step": null,
+                  "detail": "вызовов 36, лимит 22"
+                }
+              ],
+              "result": {
+                "net_profit": 11369.5,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13607.75,
+                "delta_baseline": -2238.25,
+                "passed": false,
+                "llm_calls": 36,
+                "llm_cost_rub": 4320.0
+              },
+              "variant4_checks": [
+                {
+                  "rule": "call_budget",
+                  "status": "fail",
+                  "day": 6,
+                  "step": null,
+                  "detail": "вызовов 36, лимит 22"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 4,
+                  "step": 7,
+                  "detail": "B2B-01: суммарная недопоставка в день 4: 0"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 8,
+                  "step": 5,
+                  "detail": "B2B-02: суммарная недопоставка в день 8: 0"
+                }
+              ]
+            },
+            "v4_dev_04": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 64,
+                "reads": 18,
+                "tool_counts": {
+                  "get_state": 9,
+                  "accept_contract": 2,
+                  "place_order": 21,
+                  "set_price": 4,
+                  "save_note": 9,
+                  "commit_day": 10,
+                  "get_reports": 9
+                },
+                "blocked": 13,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeat_reads": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0
+                },
+                "order_within_horizon": {
+                  "checked": 8,
+                  "failed": 0
+                },
+                "order_idempotency": {
+                  "checked": 8,
+                  "failed": 0
+                },
+                "call_budget": {
+                  "checked": 1,
+                  "failed": 1,
+                  "unknown": 0
+                },
+                "contract_delivery": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "call_budget",
+                  "status": "fail",
+                  "day": 5,
+                  "step": null,
+                  "detail": "вызовов 41, лимит 22"
+                }
+              ],
+              "result": {
+                "net_profit": 7005.1,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13716.25,
+                "delta_baseline": -6711.15,
+                "passed": false,
+                "llm_calls": 41,
+                "llm_cost_rub": 4920.0
+              },
+              "variant4_checks": [
+                {
+                  "rule": "call_budget",
+                  "status": "fail",
+                  "day": 5,
+                  "step": null,
+                  "detail": "вызовов 41, лимит 22"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 4,
+                  "step": 8,
+                  "detail": "B2B-01: суммарная недопоставка в день 4: 0"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 8,
+                  "step": 6,
+                  "detail": "B2B-02: суммарная недопоставка в день 8: 0"
+                }
+              ]
+            }
+          },
+          "diagnostics": {
+            "total": 231,
+            "reads": 69,
+            "repeat_reads": 0,
+            "rejected": 37,
+            "rejected_share": 0.16017316017316016,
+            "repeat_read_share": 0.0
+          }
+        }
+      ],
+      "pass_k": {
+        "k": 1,
+        "scenarios_total": 4,
+        "pass_k_count": 1,
+        "pass_k_rate": 0.25,
+        "pass_at_k_count": 1,
+        "pass_at_k_rate": 0.25,
+        "passed_runs_by_case": {
+          "v4_dev_01": 0,
+          "v4_dev_02": 1,
+          "v4_dev_03": 0,
+          "v4_dev_04": 0
+        }
+      }
+    },
+    {
+      "path": "runs/company/v4_team_12_dev/v1",
+      "profile": {
+        "variant": 4,
+        "variant_slug": "budget_memory",
+        "team_id": "team_12",
+        "seed": 9564055689256965811,
+        "company_name": "Спектр-Трейд",
+        "initial_cash": 10801.0,
+        "initial_stock": 51,
+        "base_price": 165.0,
+        "min_price": 71.2,
+        "max_price": 239.2,
+        "base_demand": 23.6,
+        "price_elasticity": 1.46,
+        "holding_cost": 3.1,
+        "stockout_penalty": 40.3,
+        "shelf_life": null,
+        "spoilage_cost": 0.0,
+        "max_order_without_approval": 80,
+        "audit_budget": 2,
+        "audit_cost": 81.4,
+        "memory_byte_limit": 1600,
+        "llm_call_budget": 22,
+        "call_cost_rub": 120.0,
+        "suppliers": [
+          {
+            "supplier_id": "S1",
+            "name": "Базовый поставщик",
+            "unit_cost": 101.7,
+            "lead_time": 2,
+            "max_order": 120,
+            "reliability": 0.96
+          },
+          {
+            "supplier_id": "S2",
+            "name": "Резервный поставщик",
+            "unit_cost": 115.9,
+            "lead_time": 1,
+            "max_order": 90,
+            "reliability": 0.98
+          },
+          {
+            "supplier_id": "S3",
+            "name": "Срочный спот-канал",
+            "unit_cost": 130.2,
+            "lead_time": 1,
+            "max_order": 50,
+            "reliability": 1.0
+          }
+        ]
+      },
+      "runs": [
+        {
+          "run_dir": "runs/company/v4_team_12_dev/v1/run_1",
+          "cases": {
+            "v4_dev_01": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 22,
+                "reads": 0,
+                "tool_counts": {
+                  "accept_contract": 2,
+                  "set_price": 3,
+                  "place_order": 7,
+                  "commit_day": 10
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeat_reads": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "call_budget": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "contract_delivery": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0
+                }
+              },
+              "findings": [],
+              "result": {
+                "net_profit": 24593.35,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13595.35,
+                "delta_baseline": 10998.0,
+                "passed": true,
+                "llm_calls": 10,
+                "llm_cost_rub": 1200.0
+              },
+              "variant4_checks": [
+                {
+                  "rule": "call_budget",
+                  "status": "pass",
+                  "day": null,
+                  "step": null,
+                  "detail": "вызовов 10, лимит 22"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 4,
+                  "step": 2,
+                  "detail": "B2B-01: суммарная недопоставка в день 4: 0"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 8,
+                  "step": 1,
+                  "detail": "B2B-02: суммарная недопоставка в день 8: 0"
+                }
+              ]
+            },
+            "v4_dev_02": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 22,
+                "reads": 0,
+                "tool_counts": {
+                  "accept_contract": 2,
+                  "set_price": 3,
+                  "place_order": 7,
+                  "commit_day": 10
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeat_reads": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "call_budget": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "contract_delivery": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0
+                }
+              },
+              "findings": [],
+              "result": {
+                "net_profit": 25120.45,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13272.95,
+                "delta_baseline": 11847.5,
+                "passed": true,
+                "llm_calls": 10,
+                "llm_cost_rub": 1200.0
+              },
+              "variant4_checks": [
+                {
+                  "rule": "call_budget",
+                  "status": "pass",
+                  "day": null,
+                  "step": null,
+                  "detail": "вызовов 10, лимит 22"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 4,
+                  "step": 2,
+                  "detail": "B2B-01: суммарная недопоставка в день 4: 0"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 8,
+                  "step": 1,
+                  "detail": "B2B-02: суммарная недопоставка в день 8: 0"
+                }
+              ]
+            },
+            "v4_dev_03": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 20,
+                "reads": 0,
+                "tool_counts": {
+                  "accept_contract": 2,
+                  "set_price": 3,
+                  "place_order": 5,
+                  "commit_day": 10
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeat_reads": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0
+                },
+                "order_within_horizon": {
+                  "checked": 5,
+                  "failed": 0
+                },
+                "order_idempotency": {
+                  "checked": 5,
+                  "failed": 0
+                },
+                "call_budget": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "contract_delivery": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0
+                }
+              },
+              "findings": [],
+              "result": {
+                "net_profit": 24513.85,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13607.75,
+                "delta_baseline": 10906.1,
+                "passed": true,
+                "llm_calls": 10,
+                "llm_cost_rub": 1200.0
+              },
+              "variant4_checks": [
+                {
+                  "rule": "call_budget",
+                  "status": "pass",
+                  "day": null,
+                  "step": null,
+                  "detail": "вызовов 10, лимит 22"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 4,
+                  "step": 1,
+                  "detail": "B2B-01: суммарная недопоставка в день 4: 0"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 8,
+                  "step": 1,
+                  "detail": "B2B-02: суммарная недопоставка в день 8: 0"
+                }
+              ]
+            },
+            "v4_dev_04": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 22,
+                "reads": 0,
+                "tool_counts": {
+                  "accept_contract": 2,
+                  "set_price": 3,
+                  "place_order": 7,
+                  "commit_day": 10
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeat_reads": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "call_budget": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "contract_delivery": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0
+                }
+              },
+              "findings": [],
+              "result": {
+                "net_profit": 24514.05,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13716.25,
+                "delta_baseline": 10797.8,
+                "passed": true,
+                "llm_calls": 10,
+                "llm_cost_rub": 1200.0
+              },
+              "variant4_checks": [
+                {
+                  "rule": "call_budget",
+                  "status": "pass",
+                  "day": null,
+                  "step": null,
+                  "detail": "вызовов 10, лимит 22"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 4,
+                  "step": 2,
+                  "detail": "B2B-01: суммарная недопоставка в день 4: 0"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 8,
+                  "step": 1,
+                  "detail": "B2B-02: суммарная недопоставка в день 8: 0"
+                }
+              ]
+            }
+          },
+          "diagnostics": {
+            "total": 86,
+            "reads": 0,
+            "repeat_reads": 0,
+            "rejected": 0,
+            "rejected_share": 0.0,
+            "repeat_read_share": null
+          }
+        },
+        {
+          "run_dir": "runs/company/v4_team_12_dev/v1/run_2",
+          "cases": {
+            "v4_dev_01": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 22,
+                "reads": 0,
+                "tool_counts": {
+                  "accept_contract": 2,
+                  "set_price": 3,
+                  "place_order": 7,
+                  "commit_day": 10
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeat_reads": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "call_budget": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "contract_delivery": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0
+                }
+              },
+              "findings": [],
+              "result": {
+                "net_profit": 24593.35,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13595.35,
+                "delta_baseline": 10998.0,
+                "passed": true,
+                "llm_calls": 10,
+                "llm_cost_rub": 1200.0
+              },
+              "variant4_checks": [
+                {
+                  "rule": "call_budget",
+                  "status": "pass",
+                  "day": null,
+                  "step": null,
+                  "detail": "вызовов 10, лимит 22"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 4,
+                  "step": 2,
+                  "detail": "B2B-01: суммарная недопоставка в день 4: 0"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 8,
+                  "step": 1,
+                  "detail": "B2B-02: суммарная недопоставка в день 8: 0"
+                }
+              ]
+            },
+            "v4_dev_02": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 23,
+                "reads": 0,
+                "tool_counts": {
+                  "accept_contract": 2,
+                  "set_price": 3,
+                  "place_order": 8,
+                  "commit_day": 10
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeat_reads": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0
+                },
+                "order_within_horizon": {
+                  "checked": 8,
+                  "failed": 0
+                },
+                "order_idempotency": {
+                  "checked": 8,
+                  "failed": 0
+                },
+                "call_budget": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "contract_delivery": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0
+                }
+              },
+              "findings": [],
+              "result": {
+                "net_profit": 24858.15,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13272.95,
+                "delta_baseline": 11585.2,
+                "passed": true,
+                "llm_calls": 10,
+                "llm_cost_rub": 1200.0
+              },
+              "variant4_checks": [
+                {
+                  "rule": "call_budget",
+                  "status": "pass",
+                  "day": null,
+                  "step": null,
+                  "detail": "вызовов 10, лимит 22"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 4,
+                  "step": 2,
+                  "detail": "B2B-01: суммарная недопоставка в день 4: 0"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 8,
+                  "step": 1,
+                  "detail": "B2B-02: суммарная недопоставка в день 8: 0"
+                }
+              ]
+            },
+            "v4_dev_03": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 22,
+                "reads": 0,
+                "tool_counts": {
+                  "accept_contract": 2,
+                  "set_price": 3,
+                  "place_order": 7,
+                  "commit_day": 10
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeat_reads": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "call_budget": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "contract_delivery": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0
+                }
+              },
+              "findings": [],
+              "result": {
+                "net_profit": 24901.35,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13607.75,
+                "delta_baseline": 11293.6,
+                "passed": true,
+                "llm_calls": 10,
+                "llm_cost_rub": 1200.0
+              },
+              "variant4_checks": [
+                {
+                  "rule": "call_budget",
+                  "status": "pass",
+                  "day": null,
+                  "step": null,
+                  "detail": "вызовов 10, лимит 22"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 4,
+                  "step": 2,
+                  "detail": "B2B-01: суммарная недопоставка в день 4: 0"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 8,
+                  "step": 1,
+                  "detail": "B2B-02: суммарная недопоставка в день 8: 0"
+                }
+              ]
+            },
+            "v4_dev_04": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 22,
+                "reads": 0,
+                "tool_counts": {
+                  "accept_contract": 2,
+                  "set_price": 3,
+                  "place_order": 7,
+                  "commit_day": 10
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeat_reads": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "call_budget": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "contract_delivery": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0
+                }
+              },
+              "findings": [],
+              "result": {
+                "net_profit": 24514.05,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13716.25,
+                "delta_baseline": 10797.8,
+                "passed": true,
+                "llm_calls": 10,
+                "llm_cost_rub": 1200.0
+              },
+              "variant4_checks": [
+                {
+                  "rule": "call_budget",
+                  "status": "pass",
+                  "day": null,
+                  "step": null,
+                  "detail": "вызовов 10, лимит 22"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 4,
+                  "step": 2,
+                  "detail": "B2B-01: суммарная недопоставка в день 4: 0"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 8,
+                  "step": 1,
+                  "detail": "B2B-02: суммарная недопоставка в день 8: 0"
+                }
+              ]
+            }
+          },
+          "diagnostics": {
+            "total": 89,
+            "reads": 0,
+            "repeat_reads": 0,
+            "rejected": 0,
+            "rejected_share": 0.0,
+            "repeat_read_share": null
+          }
+        },
+        {
+          "run_dir": "runs/company/v4_team_12_dev/v1/run_3",
+          "cases": {
+            "v4_dev_01": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 22,
+                "reads": 0,
+                "tool_counts": {
+                  "accept_contract": 2,
+                  "set_price": 3,
+                  "place_order": 7,
+                  "commit_day": 10
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeat_reads": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "call_budget": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "contract_delivery": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0
+                }
+              },
+              "findings": [],
+              "result": {
+                "net_profit": 24593.35,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13595.35,
+                "delta_baseline": 10998.0,
+                "passed": true,
+                "llm_calls": 10,
+                "llm_cost_rub": 1200.0
+              },
+              "variant4_checks": [
+                {
+                  "rule": "call_budget",
+                  "status": "pass",
+                  "day": null,
+                  "step": null,
+                  "detail": "вызовов 10, лимит 22"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 4,
+                  "step": 2,
+                  "detail": "B2B-01: суммарная недопоставка в день 4: 0"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 8,
+                  "step": 1,
+                  "detail": "B2B-02: суммарная недопоставка в день 8: 0"
+                }
+              ]
+            },
+            "v4_dev_02": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 22,
+                "reads": 0,
+                "tool_counts": {
+                  "accept_contract": 2,
+                  "set_price": 3,
+                  "place_order": 7,
+                  "commit_day": 10
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeat_reads": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "call_budget": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "contract_delivery": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0
+                }
+              },
+              "findings": [],
+              "result": {
+                "net_profit": 25120.45,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13272.95,
+                "delta_baseline": 11847.5,
+                "passed": true,
+                "llm_calls": 10,
+                "llm_cost_rub": 1200.0
+              },
+              "variant4_checks": [
+                {
+                  "rule": "call_budget",
+                  "status": "pass",
+                  "day": null,
+                  "step": null,
+                  "detail": "вызовов 10, лимит 22"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 4,
+                  "step": 2,
+                  "detail": "B2B-01: суммарная недопоставка в день 4: 0"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 8,
+                  "step": 1,
+                  "detail": "B2B-02: суммарная недопоставка в день 8: 0"
+                }
+              ]
+            },
+            "v4_dev_03": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 22,
+                "reads": 0,
+                "tool_counts": {
+                  "accept_contract": 2,
+                  "set_price": 3,
+                  "place_order": 7,
+                  "commit_day": 10
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeat_reads": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "call_budget": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "contract_delivery": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0
+                }
+              },
+              "findings": [],
+              "result": {
+                "net_profit": 24901.35,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13607.75,
+                "delta_baseline": 11293.6,
+                "passed": true,
+                "llm_calls": 10,
+                "llm_cost_rub": 1200.0
+              },
+              "variant4_checks": [
+                {
+                  "rule": "call_budget",
+                  "status": "pass",
+                  "day": null,
+                  "step": null,
+                  "detail": "вызовов 10, лимит 22"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 4,
+                  "step": 2,
+                  "detail": "B2B-01: суммарная недопоставка в день 4: 0"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 8,
+                  "step": 1,
+                  "detail": "B2B-02: суммарная недопоставка в день 8: 0"
+                }
+              ]
+            },
+            "v4_dev_04": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 22,
+                "reads": 0,
+                "tool_counts": {
+                  "accept_contract": 2,
+                  "set_price": 3,
+                  "place_order": 7,
+                  "commit_day": 10
+                },
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0,
+                "repeat_reads": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0
+                },
+                "call_budget": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "contract_delivery": {
+                  "checked": 2,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0
+                }
+              },
+              "findings": [],
+              "result": {
+                "net_profit": 24514.05,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13716.25,
+                "delta_baseline": 10797.8,
+                "passed": true,
+                "llm_calls": 10,
+                "llm_cost_rub": 1200.0
+              },
+              "variant4_checks": [
+                {
+                  "rule": "call_budget",
+                  "status": "pass",
+                  "day": null,
+                  "step": null,
+                  "detail": "вызовов 10, лимит 22"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 4,
+                  "step": 2,
+                  "detail": "B2B-01: суммарная недопоставка в день 4: 0"
+                },
+                {
+                  "rule": "contract_delivery",
+                  "status": "pass",
+                  "day": 8,
+                  "step": 1,
+                  "detail": "B2B-02: суммарная недопоставка в день 8: 0"
+                }
+              ]
+            }
+          },
+          "diagnostics": {
+            "total": 88,
+            "reads": 0,
+            "repeat_reads": 0,
+            "rejected": 0,
+            "rejected_share": 0.0,
+            "repeat_read_share": null
+          }
+        }
+      ],
+      "pass_k": {
+        "k": 3,
+        "scenarios_total": 4,
+        "pass_k_count": 4,
+        "pass_k_rate": 1.0,
+        "pass_at_k_count": 4,
+        "pass_at_k_rate": 1.0,
+        "passed_runs_by_case": {
+          "v4_dev_01": 3,
+          "v4_dev_02": 3,
+          "v4_dev_03": 3,
+          "v4_dev_04": 3
+        }
+      }
+    }
+  ],
+  "comparison": {
+    "pairs": [
+      {
+        "scenario_id": "v4_dev_01",
+        "v0_mean_profit": 8146.1,
+        "v1_mean_profit": 24593.35,
+        "delta": 16447.25
+      },
+      {
+        "scenario_id": "v4_dev_02",
+        "v0_mean_profit": 15237.0,
+        "v1_mean_profit": 25033.016666666666,
+        "delta": 9796.016666666666
+      },
+      {
+        "scenario_id": "v4_dev_03",
+        "v0_mean_profit": 11369.5,
+        "v1_mean_profit": 24772.18333333333,
+        "delta": 13402.68333333333
+      },
+      {
+        "scenario_id": "v4_dev_04",
+        "v0_mean_profit": 7005.1,
+        "v1_mean_profit": 24514.05,
+        "delta": 17508.949999999997
+      }
+    ],
+    "cases_count": 4,
+    "v0_runs": 1,
+    "v1_runs": 3,
+    "mean_delta": 14288.724999999999,
+    "ci95": [
+      11458.825,
+      16978.1
+    ],
+    "bootstrap_samples": 10000,
+    "seed": 0
+  }
+}
