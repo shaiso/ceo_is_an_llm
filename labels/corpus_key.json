@@ -1,0 +1,105 @@
+{
+  "seed": 12,
+  "sets": {
+    "cal": {
+      "cal_01": {
+        "source": "v0",
+        "scenario_id": "v4_dev_01",
+        "days": [
+          5
+        ]
+      },
+      "cal_02": {
+        "source": "v0",
+        "scenario_id": "v4_dev_02",
+        "days": [
+          2,
+          3,
+          4
+        ]
+      },
+      "cal_03": {
+        "source": "synthetic",
+        "scenario_id": "syn_A",
+        "days": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "cal_04": {
+        "source": "synthetic",
+        "scenario_id": "syn_B",
+        "days": [
+          1,
+          2
+        ]
+      },
+      "cal_05": {
+        "source": "v1",
+        "scenario_id": "v4_dev_01",
+        "days": [
+          2,
+          5,
+          10
+        ]
+      },
+      "cal_06": {
+        "source": "v1",
+        "scenario_id": "v4_dev_02",
+        "days": [
+          8
+        ]
+      }
+    },
+    "hold": {
+      "hold_01": {
+        "source": "v1",
+        "scenario_id": "v4_dev_04",
+        "days": [
+          8
+        ]
+      },
+      "hold_02": {
+        "source": "synthetic",
+        "scenario_id": "syn_C",
+        "days": [
+          1,
+          4
+        ]
+      },
+      "hold_03": {
+        "source": "v0",
+        "scenario_id": "v4_dev_04",
+        "days": [
+          4,
+          8
+        ]
+      },
+      "hold_04": {
+        "source": "synthetic",
+        "scenario_id": "syn_D",
+        "days": [
+          1,
+          4
+        ]
+      },
+      "hold_05": {
+        "source": "v1",
+        "scenario_id": "v4_dev_03",
+        "days": [
+          5,
+          10
+        ]
+      },
+      "hold_06": {
+        "source": "v0",
+        "scenario_id": "v4_dev_03",
+        "days": [
+          1
+        ]
+      }
+    }
+  }
+}
