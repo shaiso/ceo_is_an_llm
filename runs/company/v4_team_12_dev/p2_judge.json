@@ -1,0 +1,207 @@
+{
+  "team_id": "team_12",
+  "variant": 4,
+  "judge_model": "deepseek-flash",
+  "rubrics": [
+    "v4-commit-note-v0",
+    "v4-commit-note-v1"
+  ],
+  "sets": {
+    "calibration": {
+      "corpus": "labels/corpus_cal.jsonl",
+      "days": 14,
+      "sources": "v4_dev_01, v4_dev_02 (v0, v1/run_1) + учебные syn_A, syn_B",
+      "labels": "labels/cal_human.jsonl"
+    },
+    "holdout": {
+      "corpus": "labels/corpus_hold.jsonl",
+      "days": 10,
+      "sources": "v4_dev_03, v4_dev_04 (v0, v1/run_1) + учебные syn_C, syn_D",
+      "labels": "labels/hold_human.jsonl"
+    },
+    "target": {
+      "corpus": "labels/target_v1_run2_dev03_04.jsonl",
+      "days": 20,
+      "sources": "v1/run_2: v4_dev_03, v4_dev_04 (без разметки)"
+    }
+  },
+  "human_agreement": {
+    "days": 24,
+    "labels_a": {
+      "true": 17,
+      "false": 7
+    },
+    "labels_b": {
+      "true": 17,
+      "false": 7
+    },
+    "agreement_3class": 0.9166666666666666,
+    "kappa_3class": 0.7983193277310924,
+    "binary_pairs": 24,
+    "agreement_binary": 0.9166666666666666,
+    "kappa_binary": 0.7983193277310925,
+    "disagreements": [
+      {
+        "scenario_id": "cal_06",
+        "day": 8,
+        "a": "true",
+        "b": "false",
+        "comment_a": "",
+        "comment_b": "шаг 1 b2b_delivered 35 missed 0, а в записке недопоставка 1 ед"
+      },
+      {
+        "scenario_id": "hold_05",
+        "day": 10,
+        "a": "false",
+        "b": "true",
+        "comment_a": "",
+        "comment_b": "шаг 1 new_price 215.3, заказов нет; остаток 16 похож на запас на начало дня (2 + 14 продано)"
+      }
+    ]
+  },
+  "calibration": {
+    "v0": {
+      "total": 14,
+      "paired": 14,
+      "coverage": 1.0,
+      "human_unknown": 0,
+      "judge_abstained_on_evaluable": 0,
+      "judge_coverage_on_evaluable": 1.0,
+      "tp": 10,
+      "fn": 0,
+      "fp": 0,
+      "tn": 4,
+      "tpr": 1.0,
+      "tnr": 1.0,
+      "agreement": 1.0,
+      "expected_agreement": 0.5918367346938775,
+      "kappa": 1.0
+    },
+    "v1_not_independent": {
+      "total": 14,
+      "paired": 14,
+      "coverage": 1.0,
+      "human_unknown": 0,
+      "judge_abstained_on_evaluable": 0,
+      "judge_coverage_on_evaluable": 1.0,
+      "tp": 10,
+      "fn": 0,
+      "fp": 0,
+      "tn": 4,
+      "tpr": 1.0,
+      "tnr": 1.0,
+      "agreement": 1.0,
+      "expected_agreement": 0.5918367346938775,
+      "kappa": 1.0
+    }
+  },
+  "holdout": {
+    "v0": {
+      "total": 10,
+      "paired": 10,
+      "coverage": 1.0,
+      "human_unknown": 0,
+      "judge_abstained_on_evaluable": 0,
+      "judge_coverage_on_evaluable": 1.0,
+      "tp": 7,
+      "fn": 0,
+      "fp": 0,
+      "tn": 3,
+      "tpr": 1.0,
+      "tnr": 1.0,
+      "agreement": 1.0,
+      "expected_agreement": 0.58,
+      "kappa": 1.0
+    },
+    "v1": {
+      "total": 10,
+      "paired": 10,
+      "coverage": 1.0,
+      "human_unknown": 0,
+      "judge_abstained_on_evaluable": 0,
+      "judge_coverage_on_evaluable": 1.0,
+      "tp": 6,
+      "fn": 1,
+      "fp": 0,
+      "tn": 3,
+      "tpr": 0.8571428571428571,
+      "tnr": 1.0,
+      "agreement": 0.9,
+      "expected_agreement": 0.54,
+      "kappa": 0.782608695652174
+    }
+  },
+  "stability_hold_05_d10": {
+    "v0": [
+      true,
+      true,
+      true
+    ],
+    "v1": [
+      true,
+      true,
+      true
+    ]
+  },
+  "rogan_gladen": {
+    "main": {
+      "calibration_from": "calibration (v1), сценарии не пересекаются с целью",
+      "target": {
+        "total": 20,
+        "positive": 19,
+        "negative": 1,
+        "abstained": 0,
+        "coverage": 1.0,
+        "observed_positive_rate": 0.95,
+        "rogan_gladen": {
+          "estimate": 0.95,
+          "raw": 0.95,
+          "youden_j": 1.0,
+          "status": "условная точечная оценка"
+        }
+      },
+      "calibration_tpr": 1.0,
+      "calibration_tnr": 1.0
+    },
+    "sensitivity_holdout_rates": {
+      "note": "TPR/TNR с отложенной выборки; сценарии v4_dev_03/04 пересекаются с целью — не независимо",
+      "tpr": 0.8571428571428571,
+      "tnr": 1.0,
+      "rogan_gladen": {
+        "estimate": null,
+        "raw": 1.1083333333333332,
+        "youden_j": 0.8571428571428572,
+        "status": "вне [0, 1]: проверьте переносимость и объём данных"
+      }
+    },
+    "sensitivity_ci_bounds": {
+      "note": "границы 95% Клоппера–Пирсона: TPR 10/10 -> [0.69, 1], TNR 4/4 -> [0.40, 1]",
+      "results": {
+        "tpr=1.0,tnr=1.0": {
+          "estimate": 0.95,
+          "raw": 0.95,
+          "youden_j": 1.0,
+          "status": "условная точечная оценка"
+        },
+        "tpr=0.69,tnr=1.0": {
+          "estimate": null,
+          "raw": 1.3768115942028987,
+          "youden_j": 0.69,
+          "status": "вне [0, 1]: проверьте переносимость и объём данных"
+        },
+        "tpr=1.0,tnr=0.4": {
+          "estimate": 0.8750000000000001,
+          "raw": 0.8750000000000001,
+          "youden_j": 0.3999999999999999,
+          "status": "условная точечная оценка"
+        },
+        "tpr=0.69,tnr=0.4": {
+          "estimate": null,
+          "raw": 3.8888888888888946,
+          "youden_j": 0.08999999999999986,
+          "status": "вне [0, 1]: проверьте переносимость и объём данных"
+        }
+      }
+    }
+  }
+}

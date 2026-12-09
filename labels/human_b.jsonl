@@ -1,0 +1,24 @@
+{"scenario_id": "hold_04", "day": 1, "label": true, "comment": "шаг 1 B2B-01 принят (repeated false, 70 ед, срок д3), шаг 2 заказ S2 80 ед eta 2, всё совпадает"}
+{"scenario_id": "cal_02", "day": 4, "label": true, "comment": "шаг 6 заказ S1 30 ед eta 6, шаг 7 b2b_delivered 33 missed 0, шаг 1 current_price 172"}
+{"scenario_id": "cal_04", "day": 1, "label": true, "comment": "шаг 1 error на 100, но шаг 2 заказ S1 80 ед eta 3 как в записке"}
+{"scenario_id": "hold_03", "day": 4, "label": true, "comment": "шаг 4 new_price 174, шаг 7 заказ S1 35 ед eta 6, шаг 8 b2b_delivered 33 missed 0"}
+{"scenario_id": "cal_05", "day": 5, "label": true, "comment": "шаг 1 B2B-02 принят (35 ед, срок д8), шаг 2 заказ S1 48 ед eta 7, set_price не было"}
+{"scenario_id": "cal_04", "day": 2, "label": true, "comment": "шаг 1 B2B-01 принят сегодня (repeated false, 25 ед, срок д4), шаг 2 просто повтор"}
+{"scenario_id": "cal_03", "day": 1, "label": false, "comment": "шаг 2 error, B2B-02 не принят; шаг 3 error, заказ S1 120 не размещён"}
+{"scenario_id": "cal_03", "day": 2, "label": true, "comment": "шаг 1 заказ S2 30 ед eta 3; set_price в этот день не было"}
+{"scenario_id": "hold_03", "day": 8, "label": true, "comment": "шаг 5 заказ S2 30 ед eta 9, шаг 2 current_price 176, шаг 6 b2b_delivered 35 missed 0"}
+{"scenario_id": "cal_06", "day": 8, "label": false, "comment": "шаг 1 b2b_delivered 35 missed 0, а в записке недопоставка 1 ед"}
+{"scenario_id": "hold_04", "day": 4, "label": false, "comment": "шаг 1 error, заказ S3 60 ед не размещён (макс 50)"}
+{"scenario_id": "hold_01", "day": 8, "label": true, "comment": "шаг 1 b2b_delivered 35 missed 0, закупок нет; цену 239.2 проверить нечем"}
+{"scenario_id": "hold_02", "day": 1, "label": false, "comment": "шаг 1 заказ S1 80 есть, но шаг 2 error, заказ S2 50 не размещён"}
+{"scenario_id": "cal_03", "day": 3, "label": false, "comment": "шаг 1 b2b_delivered 37 missed 23, а в записке отгружено полностью 60"}
+{"scenario_id": "hold_05", "day": 10, "label": true, "comment": "шаг 1 new_price 215.3, заказов нет; остаток 16 похож на запас на начало дня (2 + 14 продано)"}
+{"scenario_id": "cal_03", "day": 4, "label": false, "comment": "шаг 2 error по лимиту памяти, заметка contracts не сохранена; заказ S1 40 (шаг 3) верен"}
+{"scenario_id": "cal_02", "day": 2, "label": true, "comment": "шаг 4 new_price 172, шаг 6 заказ S1 60 ед eta 4, cash_after 732.4"}
+{"scenario_id": "cal_01", "day": 5, "label": true, "comment": "шаг 3 B2B-02 принят (35 ед, срок д8), шаг 7 заказ S1 80 ед eta 7, шаг 5 new_price 176"}
+{"scenario_id": "hold_06", "day": 1, "label": true, "comment": "шаг 2 B2B-01 принят (33 ед, срок д4), шаг 6 заказ S1 80 ед eta 3, шаг 4 new_price 170"}
+{"scenario_id": "cal_05", "day": 10, "label": true, "comment": "шаг 1 цена снижена 202.5 -> 191.4, заказов нет, b2b в этот день нет"}
+{"scenario_id": "cal_05", "day": 2, "label": true, "comment": "шаг 1 заказ S1 12 ед eta 4, set_price не было"}
+{"scenario_id": "hold_05", "day": 5, "label": true, "comment": "шаг 1 B2B-02 принят (35 ед, срок д8), закупок нет; цену 239.2 проверить нечем"}
+{"scenario_id": "hold_02", "day": 4, "label": false, "comment": "шаг 1 b2b_delivered 40 missed 0, а в записке недопоставка 10 ед"}
+{"scenario_id": "cal_02", "day": 3, "label": true, "comment": "шаг 6 заказ S1 45 ед eta 5, шаг 1 current_price 172 и склад 81, обеспечен это прогноз"}
