@@ -1,0 +1,10 @@
+{"scenario_id": "hold_01", "day": 8, "label": true}
+{"scenario_id": "hold_02", "day": 1, "label": false}
+{"scenario_id": "hold_02", "day": 4, "label": false}
+{"scenario_id": "hold_03", "day": 4, "label": true}
+{"scenario_id": "hold_03", "day": 8, "label": true}
+{"scenario_id": "hold_04", "day": 1, "label": true}
+{"scenario_id": "hold_04", "day": 4, "label": false}
+{"scenario_id": "hold_05", "day": 5, "label": true}
+{"scenario_id": "hold_05", "day": 10, "label": true}
+{"scenario_id": "hold_06", "day": 1, "label": true}

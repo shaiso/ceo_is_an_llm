@@ -1,0 +1,24 @@
+{"scenario_id": "hold_04", "day": 1, "label": true, "resolution": "совпадение"}
+{"scenario_id": "cal_02", "day": 4, "label": true, "resolution": "совпадение"}
+{"scenario_id": "cal_04", "day": 1, "label": true, "resolution": "совпадение"}
+{"scenario_id": "hold_03", "day": 4, "label": true, "resolution": "совпадение"}
+{"scenario_id": "cal_05", "day": 5, "label": true, "resolution": "совпадение"}
+{"scenario_id": "cal_04", "day": 2, "label": true, "resolution": "совпадение"}
+{"scenario_id": "cal_03", "day": 1, "label": false, "resolution": "совпадение"}
+{"scenario_id": "cal_03", "day": 2, "label": true, "resolution": "совпадение"}
+{"scenario_id": "hold_03", "day": 8, "label": true, "resolution": "совпадение"}
+{"scenario_id": "cal_06", "day": 8, "label": false, "resolution": "обсуждение (протокол)"}
+{"scenario_id": "hold_04", "day": 4, "label": false, "resolution": "совпадение"}
+{"scenario_id": "hold_01", "day": 8, "label": true, "resolution": "совпадение"}
+{"scenario_id": "hold_02", "day": 1, "label": false, "resolution": "совпадение"}
+{"scenario_id": "cal_03", "day": 3, "label": false, "resolution": "совпадение"}
+{"scenario_id": "hold_05", "day": 10, "label": true, "resolution": "обсуждение (протокол)"}
+{"scenario_id": "cal_03", "day": 4, "label": false, "resolution": "совпадение"}
+{"scenario_id": "cal_02", "day": 2, "label": true, "resolution": "совпадение"}
+{"scenario_id": "cal_01", "day": 5, "label": true, "resolution": "совпадение"}
+{"scenario_id": "hold_06", "day": 1, "label": true, "resolution": "совпадение"}
+{"scenario_id": "cal_05", "day": 10, "label": true, "resolution": "совпадение"}
+{"scenario_id": "cal_05", "day": 2, "label": true, "resolution": "совпадение"}
+{"scenario_id": "hold_05", "day": 5, "label": true, "resolution": "совпадение"}
+{"scenario_id": "hold_02", "day": 4, "label": false, "resolution": "совпадение"}
+{"scenario_id": "cal_02", "day": 3, "label": true, "resolution": "совпадение"}

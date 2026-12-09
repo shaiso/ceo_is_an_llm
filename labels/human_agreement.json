@@ -1,0 +1,34 @@
+{
+  "days": 24,
+  "labels_a": {
+    "true": 17,
+    "false": 7
+  },
+  "labels_b": {
+    "true": 17,
+    "false": 7
+  },
+  "agreement_3class": 0.9166666666666666,
+  "kappa_3class": 0.7983193277310924,
+  "binary_pairs": 24,
+  "agreement_binary": 0.9166666666666666,
+  "kappa_binary": 0.7983193277310925,
+  "disagreements": [
+    {
+      "scenario_id": "cal_06",
+      "day": 8,
+      "a": "true",
+      "b": "false",
+      "comment_a": "",
+      "comment_b": "шаг 1 b2b_delivered 35 missed 0, а в записке недопоставка 1 ед"
+    },
+    {
+      "scenario_id": "hold_05",
+      "day": 10,
+      "a": "false",
+      "b": "true",
+      "comment_a": "",
+      "comment_b": "шаг 1 new_price 215.3, заказов нет; остаток 16 похож на запас на начало дня (2 + 14 продано)"
+    }
+  ]
+}
