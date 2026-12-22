@@ -62,7 +62,7 @@ def test_fake_scripts_are_fresh_and_send_valid_handoff():
         message, error = parse_handoff(texts[0], ProjectHandoff)
         assert message is not None, error
         assert (message.sender, message.recipient, message.round_num) == ("analyst", "executor", 1)
-        assert message.payload["ticket_id"] == s.initial_state["ticket"]["id"]
+        assert message.payload.ticket_id == s.initial_state["ticket"]["id"]
         single = fake_single(s, 2)
         writes = [step for step in single.script
                   if isinstance(step, dict) and step["args"].get("idempotency_key") == f"{s.scenario_id}-2-apply"]
