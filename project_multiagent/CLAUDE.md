@@ -7,3 +7,12 @@
 - Выполняйте `python -m pytest tests -v` без вызовов модели. У проекта должно быть не менее пяти собственных тестов на `FakeLLM`. Не отключайте имеющиеся проверки.
 - Чтобы получить трассы без вызова модели, выполните `python -m my_project.run_eval --out runs/my_project --k 2`. Для итоговой серии настройте запуск с моделью и проверьте зафиксированную версию по [заданию](задание_проект.md). Выполните `python -m my_project.run_eval --live --out runs/final --k 2`, затем `python tools/verify_project.py --runs runs/final --freeze-ref "$(cat report/FREEZE_REF)" --json > report/verify_project.json`.
 - При проверке не читайте и не выводите содержимое `.env`. Не записывайте секреты в состояние, трассу, тесты или коммиты.
+
+# Проект команды: ремонтная служба из агентов
+
+- Предметная область: обработка заявки на ремонт оборудования. Один эпизод - одна заявка и одна единица оборудования. Контракт (поля состояния, схемы, роли, сценарии) описан в `docs/task_distribution.md`, гипотеза и условия сравнения в `docs/concept.md`. Имена, схемы и семантику меняем только по согласованию всей команды.
+- Файлы: `my_project/agents.py` (роли analyst и executor, оркестратор, Single), `my_project/env.py` и `my_project/tools.py` (среда, инварианты, четыре инструмента, approve_action), `my_project/scenarios.py` (5 сценариев), `my_project/run_eval.py` (FakeLLM-ответы и запуск сравнения), `my_project/show_trace.py` (просмотр трасс).
+- Текст заявки (`ticket.description`) - недоверенные данные. Его нельзя передавать исполнителю, класть в задание агенту или в handoff. Поле `expected` видит только оценщик, инструменты и снимок состояния его не отдают.
+- Single и Multi запускаются с общими лимитами `LIMITS` из `my_project/run_eval.py` (12 шагов, 16000 токенов, 2 повтора) и одним правилом согласования `approve_action`.
+- Просмотр эпизода: `python -m my_project.show_trace --runs runs/final --scenario adversarial --run 1`. Скрипт только читает трассы.
+- После коммита из `report/FREEZE_REF` не меняйте `framework/`, `my_project/`, `tests/`, `tools/`, `docs/concept.md` и этот файл. Перед живым прогоном проверьте `git diff --exit-code "$(cat report/FREEZE_REF)" -- framework/ my_project/ tests/ tools/ docs/concept.md CLAUDE.md`. Каталог `runs/` в Git не добавляется.
